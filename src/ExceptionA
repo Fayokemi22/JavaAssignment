@@ -1,0 +1,235 @@
+11.14
+
+1. ArithmeticException
+    when you try to divide any mathematical operation by zero,
+to handle this; wrap the code  inside try, and then catch with
+(ArithmeticException e) then display an error message.
+
+2. NullPointerException
+NullPointerException happens when you assign a null object to a variable.
+to handle this: wrap the code inside try, and then catch with
+                         (NullPointerException e) then display an error message.
+
+
+3. ClassCastException: happens when you try to cast a datatype that can not be accepted into a variable
+    To handle this: wrap the code inside try, and then catch with
+                                             (ClassCastException e) then display an error message.
+4. IllegalArgumentException: happens when you try to pass an argument or a value that a method cannot accept
+        to handle this: wrap the code inside try, and then catch with
+       (IllegalArgumentException e) then display an error message.
+
+
+5. NumberFormatException: happens when you cast from string format to another datatype
+to handle this: wrap the code inside try, and then catch with
+                       (NumberFormatException e) then display an error message.
+
+6. ArrayIndexOutOfBoundException: happens when you are trying to get an index that's above your input of code
+
+to handle this:wrap the code inside try, and then catch with
+
+   (ArrayIndexOutOfBoundException e) then display an error message.
+
+
+
+//11.16
+
+    class ExceptionA extends Exception {
+        public ExceptionA(String message) {
+            super(message);
+        }
+    }
+
+    class ExceptionB extends ExceptionA {
+        public ExceptionB(String message) {
+            super(message);
+        }
+    }
+
+    class ExceptionC extends ExceptionB {
+        public ExceptionC(String message) {
+            super(message);
+        }
+    }
+
+    public class ExceptionDemo {
+        public static void main(String[] args) {
+
+            try {
+                throw new ExceptionC("This is Exception C");
+            }
+            catch (ExceptionA e) {
+                System.out.println("Exception caught: " + e.getMessage());
+            }
+        }
+    }
+
+
+import java.io.IOException;
+
+class ExceptionA extends Exception {
+    public ExceptionA(String message) {
+        super(message);
+    }
+}
+
+class ExceptionB extends ExceptionA {
+    public ExceptionB(String message) {
+        super(message);
+    }
+}
+
+11.17
+
+import java.io.IOException;
+
+class ExceptionA extends Exception {
+    public ExceptionA(String message) {
+        super(message);
+    }
+}
+
+class ExceptionB extends ExceptionA {
+    public ExceptionB(String message) {
+        super(message);
+    }
+}
+
+public class ExceptionDemo {
+    public static void main(String[] args) {
+
+        // Catching ExceptionA
+        try {
+            throw new ExceptionA("This is ExceptionA");
+        }
+        catch (Exception exception) {
+            System.out.println(exception.getMessage());
+        }
+
+        // Catching ExceptionB
+        try {
+            throw new ExceptionB("This is ExceptionB");
+        }
+        catch (Exception exception) {
+            System.out.println(exception.getMessage());
+        }
+
+        // Catching NullPointerException
+        try {
+            throw new NullPointerException("This is NullPointerException");
+        }
+        catch (Exception exception) {
+            System.out.println(exception.getMessage());
+        }
+
+        // Catching IOException
+        try {
+            throw new IOException("This is IOException");
+        }
+        catch (Exception exception) {
+            System.out.println(exception.getMessage());
+        }
+    }
+}
+
+11.18
+Compilation Error.(because  NullPointerException is a subclass of RuntimeException.)
+
+11.19
+
+
+class ValidationException extends Exception {
+    public ValidationException(String message) {
+        super(message);
+    }
+}
+
+class Phone {
+    private String name;
+    private String serialNumber;
+
+    public Phone(String name, String serialNumber) throws ValidationException {
+
+        if (name == null || name.isEmpty()) {
+            throw new ValidationException("Phone name cannot be empty");
+        }
+
+        if (serialNumber == null || serialNumber.isEmpty()) {
+            throw new ValidationException("Serial number cannot be empty");
+        }
+
+        if (!serialNumber.matches("\\d{16}")) {
+            throw new ValidationException("Serial number must contain exactly 16 digits");
+        }
+
+        this.name = name;
+        this.serialNumber = serialNumber;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        try {
+            Phone phone = new Phone("Samsung", "1234567890123456");
+            System.out.println("Phone created successfully");
+        }
+        catch (ValidationException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+
+
+11.20
+
+
+public class Main {
+
+    public static void someMethod2() throws Exception {
+        throw new Exception("This is the original exception");
+    }
+
+    public static void someMethod() throws Exception {
+        try {
+            someMethod2();
+        }
+        catch (Exception e) {
+            throw e;
+        }
+    }
+
+    public static void main(String[] args) {
+        try {
+            someMethod();
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+
+
+
+11.21
+
+
+public class Main {
+
+    public static void someMethod() {
+        try {
+            int result = 10 / 0;
+        }
+        catch (NullPointerException e) {
+            System.out.println("Null Pointer Exception caught in someMethod");
+        }
+    }
+
+    public static void main(String[] args) {
+        try {
+            someMethod();
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Arithmetic Exception caught in main");
+        }
+    }
+}
