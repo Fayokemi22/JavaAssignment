@@ -1,3 +1,5 @@
+import java.util.Arrays;
+
 public class Java {
 
     public static int number(int[] numbers) {
@@ -31,6 +33,24 @@ public class Java {
         return count;
     }
 
+
+//    q6
+
+    public static int[] twoSum(int[] numbers, int target) {
+
+        for (int i = 0; i < numbers.length; i++) {
+
+            for (int j = i + 1; j < numbers.length; j++) {
+
+                if (numbers[i] + numbers[j] == target) {
+                    return new int[]{i, j};
+                }
+            }
+        }
+
+        return new int[]{};
+    }
+
     public static void main(String[] args) {
         int[] numbers = {4, 9, 2, 9, 7};
         int[] secondNumber = {5, 5, 5};
@@ -39,10 +59,19 @@ public class Java {
 //        q4 Remove duplicates
         int [] doubleNumber = {1, 1, 2, 3, 3, 3, 4};
 
+//        q6 Two Sum
+       int [] twoSum = {2, 7, 11, 15};
+        int[] twoSumNumbers = {2, 7, 11, 15};
+
+        int[] result = twoSum(twoSumNumbers, 9);
+
         System.out.println("Second Largest is: " + number(numbers));
         System.out.println("The Second Largest is: " + number(secondNumber));
         System.out.println("Second Largest is: " + number(thirdNumber));
 
+//        q4
         System.out.println("duplicate removed : " + removeDuplicates(doubleNumber));
+//       q6
+        System.out.println("Two Sum: " + Arrays.toString(result));
     }
 }
