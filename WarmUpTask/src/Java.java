@@ -23,9 +23,9 @@ public class Java {
     public static int removeDuplicates(int[] numbers) {
         int count = 1;
 
-        for (int i = 1; i < numbers.length; i++) {
+        for (int index = 1; index < numbers.length; index++) {
 
-            if (numbers[i] != numbers[i - 1]) {
+            if (numbers[index] != numbers[index - 1]) {
                 count++;
             }
         }
@@ -38,12 +38,13 @@ public class Java {
 
     public static int[] twoSum(int[] numbers, int target) {
 
-        for (int i = 0; i < numbers.length; i++) {
 
-            for (int j = i + 1; j < numbers.length; j++) {
+        for (int index = 0; index < numbers.length; index++) {
 
-                if (numbers[i] + numbers[j] == target) {
-                    return new int[]{i, j};
+            for (int count = index + 1; count < numbers.length; count++) {
+
+                if (numbers[index] + numbers[count] == target) {
+                    return new int[]{index, count};
                 }
             }
         }
@@ -57,10 +58,10 @@ public class Java {
 
         int index = 0;
 
-        for (int i = 0; i < numbers.length; i++) {
+        for (int count = 0; count < numbers.length; count++) {
 
-            if (numbers[i] != 0) {
-                numbers[index] = numbers[i];
+            if (numbers[count] != 0) {
+                numbers[index] = numbers[count];
                 index++;
             }
         }

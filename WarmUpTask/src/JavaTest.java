@@ -6,12 +6,12 @@ import java.util.Arrays;
 import static org.junit.jupiter.api.Assertions.*;
 
 class JavaTest {
-    Java java;
-
-    @BeforeEach
-    public void setup() {
-        java = new Java();
-    }
+//    Java java;
+//
+//    @BeforeEach
+//    public void setup() {
+//        java = new Java();
+//    }
 
     @Test
     void testForTheSecondLargestNumber() {
