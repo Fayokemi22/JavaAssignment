@@ -1,8 +1,6 @@
 // 1. dropShort(words, min)    Remove every word shorter than min from a List<String>. You must use an iterator
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Iterator;
+import java.util.*;
 
 public class DropShort {
     public static void main(String[] args) {
@@ -23,3 +21,5 @@ public class DropShort {
         System.out.println(words);
     }
 }
+
+
