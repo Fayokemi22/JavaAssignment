@@ -51,6 +51,28 @@ public class Java {
         return new int[]{};
     }
 
+//    q 13
+
+    public static int[] moveZeros(int[] numbers) {
+
+        int index = 0;
+
+        for (int i = 0; i < numbers.length; i++) {
+
+            if (numbers[i] != 0) {
+                numbers[index] = numbers[i];
+                index++;
+            }
+        }
+
+                while (index < numbers.length) {
+            numbers[index] = 0;
+            index++;
+        }
+
+        return numbers;
+    }
+
     public static void main(String[] args) {
         int[] numbers = {4, 9, 2, 9, 7};
         int[] secondNumber = {5, 5, 5};
@@ -60,10 +82,14 @@ public class Java {
         int [] doubleNumber = {1, 1, 2, 3, 3, 3, 4};
 
 //        q6 Two Sum
-       int [] twoSum = {2, 7, 11, 15};
         int[] twoSumNumbers = {2, 7, 11, 15};
 
         int[] result = twoSum(twoSumNumbers, 9);
+
+//        q 13
+        int[] extremeEnd = {0, 1, 0, 3, 12};
+
+        int[] results = moveZeros(extremeEnd);
 
         System.out.println("Second Largest is: " + number(numbers));
         System.out.println("The Second Largest is: " + number(secondNumber));
@@ -73,5 +99,9 @@ public class Java {
         System.out.println("duplicate removed : " + removeDuplicates(doubleNumber));
 //       q6
         System.out.println("Two Sum: " + Arrays.toString(result));
+
+//        q 13
+
+        System.out.println("After moving zeros: " + Arrays.toString(results));
     }
 }
