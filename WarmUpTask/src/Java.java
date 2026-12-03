@@ -17,14 +17,32 @@ public class Java {
 
         return secondLargest;
     }
+//    q4
+    public static int removeDuplicates(int[] numbers) {
+        int count = 1;
+
+        for (int i = 1; i < numbers.length; i++) {
+
+            if (numbers[i] != numbers[i - 1]) {
+                count++;
+            }
+        }
+
+        return count;
+    }
 
     public static void main(String[] args) {
         int[] numbers = {4, 9, 2, 9, 7};
         int[] secondNumber = {5, 5, 5};
         int[] thirdNumber = {1,2};
 
+//        q4 Remove duplicates
+        int [] doubleNumber = {1, 1, 2, 3, 3, 3, 4};
+
         System.out.println("Second Largest is: " + number(numbers));
         System.out.println("The Second Largest is: " + number(secondNumber));
         System.out.println("Second Largest is: " + number(thirdNumber));
+
+        System.out.println("duplicate removed : " + removeDuplicates(doubleNumber));
     }
 }

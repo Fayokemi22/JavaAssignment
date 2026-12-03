@@ -26,5 +26,12 @@ void testForThe2ndLargestNumber(){
     assertEquals("Second Largest is: " + 1,"Second Largest is: " + Java.number(thirdNumber));
 
 }
+
+@Test
+    void testThatDuplicateNumberCanBeRemovedAndCount(){
+    int [] doubleNumber = {1, 1, 2, 3, 3, 3, 4};
+    assertEquals("duplicate removed : " + 4, "duplicate removed : " + Java.removeDuplicates(doubleNumber) );
+
+}
 }
 
