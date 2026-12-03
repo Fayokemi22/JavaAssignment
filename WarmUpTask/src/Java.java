@@ -38,7 +38,6 @@ public class Java {
 
     public static int[] twoSum(int[] numbers, int target) {
 
-
         for (int index = 0; index < numbers.length; index++) {
 
             for (int count = index + 1; count < numbers.length; count++) {
@@ -106,3 +105,5 @@ public class Java {
         System.out.println("After moving zeros: " + Arrays.toString(results));
     }
 }
+
+
